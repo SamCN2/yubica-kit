@@ -1,0 +1,104 @@
+# YubiCA Kit .gitignore
+
+# Certificate and key files (sensitive)
+certs/**/*.key
+certs/**/*.pem
+certs/**/*.p12
+certs/**/*.pfx
+certs/**/*.csr
+certs/**/*.crt
+certs/**/*.der
+certs/**/*.crl
+
+# OpenSSL working files
+*.srl
+*.old
+*.attr
+*.txt
+*.db
+*.db.attr
+*.db.old
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Log files
+*.log
+logs/
+
+# Backup directories
+backup/
+backups/
+
+# Test files
+test-*
+*.test
+
+# Configuration overrides
+config.local.*
+*.local
+
+# Yubikey backup files
+yubikey-backup/
+*.backup
+
+# Certificate revocation lists
+*.crl
+
+# OpenSSL index files
+index.txt*
+serial*
+serial.old*
+
+# Private key backups
+*.key.backup
+*.pem.backup
+
+# Certificate chain files
+chain.pem
+fullchain.pem
+
+# Development certificates
+dev-*
+test-*
+staging-*
+
+# Environment-specific files
+.env
+.env.local
+.env.production
+.env.staging
+
+# Documentation builds
+docs/_build/
+docs/build/
+
+# Package files
+*.tar.gz
+*.zip
+*.deb
+*.rpm
+
+# Script output
+output/
+results/
