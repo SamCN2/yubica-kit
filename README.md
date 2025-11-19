@@ -26,6 +26,8 @@ CA-mgmt/
 
 ## Key Management Approach
 
+Yubikey 5 has a PIV application with 20 "retired" slots.  These slots can hold a public/private keypair and a root cert.  THey can sign other certs.  They are no a substitute for an HSM for an enterprise, carrier, government, etc.  But they will do just fine for a business or other org that has a single person or very small team of experts responsible for identity and identity validation.  They're also fine for keeping a few keys safe, and for holding the root of trust for a website, for code-signing, or for other delegations, such as intermediate CA signing, for a small-medium sized entity.  Large or any organizations requiring multi-party access to or verification for identity root activities should consider an HSM.
+
 - **Root CA**: Key is generated and stored on a Yubikey (PIV applet). Used only to sign intermediate CA certificates. All operations are manual and require physical access to the Yubikey.
 - **Intermediate CAs**: Keys are generated and stored on the filesystem (with strict permissions). Used to sign service and user certificates. Key rotation is performed by renewing the CA certificate with the same key (Option B: CA Key Rotation), minimizing disruption to already-issued certificates.
 - **Service/User Certificates**: Signed by the appropriate intermediate CA. User certificates are managed and automated by the CertM3 signer (Go middleware).
@@ -54,3 +56,4 @@ CA-mgmt/
 ---
 
 **Note:** This directory is for infrastructure and operational use only. Do not store application code here. 
+
